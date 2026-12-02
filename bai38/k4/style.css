@@ -1,0 +1,102 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1f2937;
+    margin: 0;
+    padding: 30px 16px;
+}
+
+.container {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 24px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    margin: 0 0 8px;
+    text-align: center;
+    color: #174ea6;
+}
+
+.description {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 22px;
+}
+
+#list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#list li {
+    padding: 13px 16px;
+    margin-bottom: 8px;
+    background: #eaf2ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 6px;
+}
+
+#pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+#pagination button {
+    min-width: 40px;
+    padding: 10px 13px;
+    border: 1px solid #2563eb;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #2563eb;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#pagination button:hover {
+    background: #dbeafe;
+}
+
+#pagination button.active {
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+#pagination button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+.page-info {
+    margin: 16px 0 0;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 18px 14px;
+    }
+
+    #pagination {
+        gap: 5px;
+    }
+
+    #pagination button {
+        min-width: 36px;
+        padding: 9px 11px;
+    }
+}

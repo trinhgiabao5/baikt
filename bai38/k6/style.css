@@ -1,0 +1,15 @@
+
+body {
+    font-family: Arial;
+    text-align: center;
+}
+
+#box {
+    width: 100px;
+    height: 100px;
+    background-color: blue;
+    position: absolute;
+    left: 200px;
+    top: 200px;
+    border-radius: 10px;
+}

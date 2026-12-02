@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiệu Ứng Parallax Scrolling - JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Phần 1: Hero Section với Parallax Background -->
+    <header class="parallax-section" data-speed="0.5" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80');">
+        <div class="overlay"></div>
+        <div class="parallax-content" data-speed="-0.2">
+            <h1>Hiệu Ứng Parallax Scrolling</h1>
+            <p>Khám phá chiều sâu không gian trên trang web bằng JavaScript thuần</p>
+            <a href="#section-1" class="btn">Cuộn xuống để trải nghiệm</a>
+        </div>
+    </header>
+
+    <!-- Nội dung xen kẽ 1 -->
+    <section id="section-1" class="content-section">
+        <div class="container">
+            <h2>Parallax Scrolling là gì?</h2>
+            <p>
+                <strong>Parallax Scrolling (Cuộn thị sai)</strong> là một kỹ thuật thiết kế web trong đó hình nền di chuyển với tốc độ chậm hơn so với nội dung tiền cảnh khi người dùng cuộn trang. Điều này tạo ra ảo giác về chiều sâu 3D và mang lại trải nghiệm thị giác sống động, cuốn hút hơn.
+            </p>
+            <div class="cards">
+                <div class="card">
+                    <h3>Tốc độ khác biệt</h3>
+                    <p>Sử dụng thuộc tính <code>data-speed</code> để tùy chỉnh hệ số tốc độ cuộn cho từng lớp (layer) riêng biệt.</p>
+                </div>
+                <div class="card">
+                    <h3>Hiệu năng mượt mà</h3>
+                    <p>Tối ưu hóa bằng <code>requestAnimationFrame</code> và GPU acceleration (<code>translate3d</code>) giúp trang luôn đạt 60fps.</p>
+                </div>
+                <div class="card">
+                    <h3>Dễ dàng tùy biến</h3>
+                    <p>Mã nguồn JavaScript thuần (Vanilla JS), không phụ thuộc thư viện ngoài, dễ dàng tích hợp vào mọi dự án.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phần 2: Parallax Section thứ hai -->
+    <section class="parallax-section" data-speed="0.4" style="background-image: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1920&q=80');">
+        <div class="overlay"></div>
+        <div class="parallax-content" data-speed="-0.15">
+            <h2>Chiều Sâu Thị Giác</h2>
+            <p>Kết hợp chuyển động ngược chiều giữa chữ và nền tạo cảm giác nổi khối ấn tượng</p>
+        </div>
+    </section>
+
+    <!-- Nội dung xen kẽ 2: Demo nhiều lớp (Multi-layer) -->
+    <section class="content-section dark">
+        <div class="container">
+            <h2>Cơ chế hoạt động của JavaScript</h2>
+            <p>
+                Khi sự kiện <code>scroll</code> xảy ra, JavaScript tính toán khoảng cách từ phần tử đến khung nhìn (viewport) thông qua <code>getBoundingClientRect()</code>, sau đó nhân với hệ số tốc độ để cập nhật vị trí dịch chuyển theo trục Y.
+            </p>
+            <pre><code>// Công thức tính vị trí dịch chuyển Parallax
+const rect = element.getBoundingClientRect();
+const offset = (window.innerHeight - rect.top) * speed;
+bgLayer.style.transform = `translate3d(0, ${offset}px, 0)`;</code></pre>
+        </div>
+    </section>
+
+    <!-- Phần 3: Parallax Section thứ ba -->
+    <section class="parallax-section" data-speed="0.6" style="background-image: url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=80');">
+        <div class="overlay"></div>
+        <div class="parallax-content">
+            <h2>Sẵn Sàng Cho Dự Án Của Bạn</h2>
+            <p>Tùy chỉnh tốc độ, hình ảnh và nội dung một cách linh hoạt</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Demo Hiệu Ứng Parallax Scrolling với JavaScript.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
